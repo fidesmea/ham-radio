@@ -188,6 +188,7 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 .rd-tags g{opacity:0;transition:opacity .2s linear;outline:none}
 .rd[data-tags] .rd-tags g,.rd-tags g[data-sel],.rd-tags g:focus-visible{opacity:1}
 .rd[data-tags] .rd-tags g,.rd-tags g[data-sel]{pointer-events:auto;cursor:pointer}
+.rd-tags .rd-tag-dot,.rd-tags .rd-tag-line{pointer-events:none}
 .rd-tag-hit{fill:transparent;stroke:none;pointer-events:all}
 .rd-tags g:focus-visible .rd-tag-hit{stroke:var(--anatomy-text);stroke-width:1px}
 .rd-tags g[data-sel] text{font-weight:700}
@@ -2589,6 +2590,10 @@ stage.addEventListener("pointerdown", (event) => {
   }
   drag = { key: false, x: event.clientX, y: event.clientY, f: fTarget, id: event.pointerId, captured: false, moved: false, pid: event.button === 0 ? partAt(event) : null, tag: Boolean(event.target.closest(".rd-tags g")) };
 });
+// a finger resting on the key must not start a page scroll: the scroll would cancel the press
+stage.addEventListener("touchstart", (event) => {
+  if (event.target.closest('[data-hit="key"]')) event.preventDefault();
+}, { passive: false });
 stage.addEventListener("pointermove", (event) => {
   if (!drag || drag.key) return;
   const dx = event.clientX - drag.x;

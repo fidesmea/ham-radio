@@ -2680,6 +2680,10 @@ stage.addEventListener("pointerdown", (event) => {
   }
   drag = { key: false, x: event.clientX, f: fTarget, id: event.pointerId, captured: false };
 });
+// a finger resting on the key must not start a page scroll: the scroll would cancel the press
+stage.addEventListener("touchstart", (event) => {
+  if (event.target.closest('[data-hit="key"]')) event.preventDefault();
+}, { passive: false });
 stage.addEventListener("pointermove", (event) => {
   if (!drag || drag.key) return;
   const dx = event.clientX - drag.x;
